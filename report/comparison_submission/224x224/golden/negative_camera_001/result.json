@@ -1,0 +1,120 @@
+{
+  "person_present": false,
+  "threshold_q16": 21299,
+  "max_score_q16": 0,
+  "boxes": [],
+  "label_person_present": false,
+  "source_id": "273271,128e30009deaa60c",
+  "dataset": "crowdhuman",
+  "split": "val",
+  "provenance": {
+    "archive": "CrowdHuman_val.zip",
+    "member": "Images/273271,128e30009deaa60c.jpg",
+    "derived_crop_xyxy": [
+      0,
+      0,
+      600,
+      200
+    ],
+    "reviewed_no_people": true,
+    "annotation_overlap": false
+  },
+  "label_policy": "Original 96-view eligibility policy; minimum dimensions scale with input resolution. Synthetic negative contains no people.",
+  "golden_shapes": {
+    "external_input": [
+      1,
+      224,
+      224
+    ],
+    "c1": [
+      12,
+      112,
+      112
+    ],
+    "c2": [
+      24,
+      56,
+      56
+    ],
+    "c3": [
+      32,
+      28,
+      28
+    ],
+    "c4": [
+      48,
+      14,
+      14
+    ],
+    "context": [
+      48,
+      14,
+      14
+    ],
+    "up1": [
+      48,
+      28,
+      28
+    ],
+    "concat1": [
+      80,
+      28,
+      28
+    ],
+    "fuse1": [
+      32,
+      28,
+      28
+    ],
+    "up2": [
+      32,
+      56,
+      56
+    ],
+    "concat2": [
+      56,
+      56,
+      56
+    ],
+    "fuse2": [
+      24,
+      56,
+      56
+    ],
+    "head": [
+      24,
+      56,
+      56
+    ],
+    "regression": [
+      24,
+      56,
+      56
+    ],
+    "heatmap": [
+      1,
+      56,
+      56
+    ],
+    "offset": [
+      2,
+      56,
+      56
+    ],
+    "size": [
+      2,
+      56,
+      56
+    ],
+    "quality": [
+      1,
+      56,
+      56
+    ],
+    "packed_output": [
+      6,
+      56,
+      56
+    ]
+  }
+}

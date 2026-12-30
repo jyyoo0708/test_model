@@ -1,0 +1,26 @@
+{
+  "input_size": 96,
+  "grid_size": 24,
+  "stride": 4,
+  "padding_value": 114,
+  "visible_ratio_min": 0.8,
+  "retained_ratio_min": 0.8,
+  "min_source_height": 48,
+  "min_source_width": 12,
+  "min_input_height": 24,
+  "min_input_width": 8,
+  "split": "reuse original-source/dHash groups from person96, never crop-level split",
+  "visibility_rule": "intersection(vbox,fbox,image) area / full fbox area",
+  "ignore_policy": "source ignore/mask and tiny people ignored; known large visibility/truncation failures are negative supervision",
+  "extra_source": "https://motchallenge.net/data/MOT17/",
+  "extra_sequences": {
+    "MOT17-02-FRCNN": "train",
+    "MOT17-04-FRCNN": "train",
+    "MOT17-09-FRCNN": "val",
+    "MOT17-10-FRCNN": "test"
+  },
+  "frame_step": 30,
+  "extra_views": "full-frame + six fixed grid tiles of side .6*min(W,H); views grouped by source video",
+  "extra_visibility": "max(0,official_visibility - (1-retained)) >= .8; conservative visible-area lower bound",
+  "archive_sha256": "7b486bb2af5cfedbfabc020511ff933a3edbf12182ce4985eec1a210f20f9e06"
+}

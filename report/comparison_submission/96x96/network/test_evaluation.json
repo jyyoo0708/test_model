@@ -1,0 +1,203 @@
+{
+  "input_size": 96,
+  "split": "test",
+  "images": 591,
+  "retrained": false,
+  "recalibrated": false,
+  "weights_shared_with_96": true,
+  "threshold_q16": 21299,
+  "float_threshold": 0.325,
+  "label_policy": "Preserve original 96-view eligible/ignore/negative categories; map boxes to source-view coordinates then actual rounded letterbox dimensions at requested resolution. Minimum predicted dimensions scale by size/96.",
+  "preprocessing": "Original grayscale source view, LANCZOS letterbox at target size, padding pixel 114; q=(127*p+127)//255",
+  "ap_score_floor_q16": 656,
+  "ap_score_floor_float": 0.01,
+  "integer_reference": "NumPy INT64 convolution reproducing bounded INT32 sums; Q24 requant and integer LUT/Q8/Q16 decode; NMS before metric confidence filter",
+  "datasets": {
+    "crowdhuman": {
+      "images": 437,
+      "positive_images": 261,
+      "negative_images": 176,
+      "eligible_people": 1060,
+      "float32": {
+        "ap50": 0.5396768431553799,
+        "ap75": 0.22404159124071965,
+        "map50_95": 0.2588961918077803,
+        "images": 437,
+        "people": 1060,
+        "detection": {
+          "ap": 0.4803546340562329,
+          "iou": 0.5,
+          "confidence": 0.325,
+          "gt": 1060,
+          "tp": 603,
+          "fp": 369,
+          "fn": 457,
+          "ignored_detections": 170,
+          "precision": 0.6203703703703703,
+          "recall": 0.5688679245283019,
+          "f1": 0.5935039370078741
+        },
+        "presence": {
+          "accuracy": 0.7391304347826086,
+          "precision": 0.7333333333333333,
+          "recall": 0.8850574712643678,
+          "f1": 0.8020833333333334,
+          "balanced_accuracy": 0.7038923719958203,
+          "confusion_true_rows_pred_columns": [
+            [
+              92,
+              84
+            ],
+            [
+              30,
+              231
+            ]
+          ],
+          "majority_baseline": 0.597254004576659
+        }
+      },
+      "int8_fixed_post": {
+        "ap50": 0.5535947611869706,
+        "ap75": 0.22101451266159194,
+        "map50_95": 0.2619662960654045,
+        "images": 437,
+        "people": 1060,
+        "detection": {
+          "ap": 0.4918968816398035,
+          "iou": 0.5,
+          "confidence": 0.3249969482421875,
+          "gt": 1060,
+          "tp": 615,
+          "fp": 387,
+          "fn": 445,
+          "ignored_detections": 170,
+          "precision": 0.6137724550898204,
+          "recall": 0.5801886792452831,
+          "f1": 0.5965082444228904
+        },
+        "presence": {
+          "accuracy": 0.7276887871853547,
+          "precision": 0.7305194805194806,
+          "recall": 0.8620689655172413,
+          "f1": 0.7908611599297013,
+          "balanced_accuracy": 0.6952390282131662,
+          "confusion_true_rows_pred_columns": [
+            [
+              93,
+              83
+            ],
+            [
+              36,
+              225
+            ]
+          ],
+          "majority_baseline": 0.597254004576659
+        }
+      }
+    },
+    "mot17": {
+      "images": 154,
+      "positive_images": 57,
+      "negative_images": 97,
+      "eligible_people": 74,
+      "float32": {
+        "ap50": 0.6929869200869412,
+        "ap75": 0.26103582594890046,
+        "map50_95": 0.3530561606203305,
+        "images": 154,
+        "people": 74,
+        "detection": {
+          "ap": 0.6791488046631371,
+          "iou": 0.5,
+          "confidence": 0.325,
+          "gt": 74,
+          "tp": 61,
+          "fp": 71,
+          "fn": 13,
+          "ignored_detections": 39,
+          "precision": 0.4621212121212121,
+          "recall": 0.8243243243243243,
+          "f1": 0.5922330097087378
+        },
+        "presence": {
+          "accuracy": 0.8181818181818182,
+          "precision": 0.6790123456790124,
+          "recall": 0.9649122807017544,
+          "f1": 0.7971014492753624,
+          "balanced_accuracy": 0.8484355217941761,
+          "confusion_true_rows_pred_columns": [
+            [
+              71,
+              26
+            ],
+            [
+              2,
+              55
+            ]
+          ],
+          "majority_baseline": 0.6298701298701299
+        }
+      },
+      "int8_fixed_post": {
+        "ap50": 0.7175493709178564,
+        "ap75": 0.27341918719439384,
+        "map50_95": 0.34540904636792136,
+        "images": 154,
+        "people": 74,
+        "detection": {
+          "ap": 0.6973555236427088,
+          "iou": 0.5,
+          "confidence": 0.3249969482421875,
+          "gt": 74,
+          "tp": 61,
+          "fp": 70,
+          "fn": 13,
+          "ignored_detections": 39,
+          "precision": 0.46564885496183206,
+          "recall": 0.8243243243243243,
+          "f1": 0.5951219512195122
+        },
+        "presence": {
+          "accuracy": 0.8246753246753247,
+          "precision": 0.6923076923076923,
+          "recall": 0.9473684210526315,
+          "f1": 0.7999999999999999,
+          "balanced_accuracy": 0.8499728703201301,
+          "confusion_true_rows_pred_columns": [
+            [
+              73,
+              24
+            ],
+            [
+              3,
+              54
+            ]
+          ],
+          "majority_baseline": 0.6298701298701299
+        }
+      }
+    }
+  },
+  "evaluation_seconds": 90.44760412722826,
+  "source_annotation_sha256": "21f0e457274d24bad1b500b22f5a9da0bd5b4dd8145e8ff992d7e85990a568ce",
+  "network_sha256": "921e94e013414ae7b04c29329f4719b90fb9dd048fcbe18a26094cb6a9a86d93",
+  "parameter_sha256": {
+    "bias_int32.npy": "b5a2ae867d01e19e37a6076e6c420b990d7c42c77b865fb1ff297083a1a86c04",
+    "multiplier_int32.npy": "0669addbb99fc50734da0bf1821159cd2796dd189ca60424cdde5dfc933c0cf4",
+    "post_lut_uint16.npy": "8908bbcd7b1b03a541c153dd1cf4830f8b3f842e412203179e5f152c8baa50bc",
+    "shift_int8.npy": "dbca4f83912b6e4fcedb5f27e206418a4a8471ffacd4de92ceada99bf329cd8b",
+    "weights_int8.npy": "284196955dca4f2f7dd77ffdca586261e4aafd597b4a4f3a3c225fb9e577a0de"
+  },
+  "fp32_checkpoint_sha256": "026e0c3aa0dd90f4b854e218fa0f602fc0dc411fd54abb9196ec1c2d92540a81",
+  "versions": {
+    "python": "3.11.5",
+    "numpy": "2.2.6",
+    "torch": "2.5.1+cpu"
+  },
+  "evaluation_script_sha256": "c3efa9fa4fa8a03324b306d51600575af5fd9d674b4b1f3de4ec8a795834262b",
+  "source_code_sha256": {
+    "comparison_integer": "8b537ed2331fd71f6d201efc8ed6cd0f56c96b5041ab214c2e4a1136bab84313",
+    "comparison_model": "cd5733d7e517f78a0c77c4c24db6e95686e094b616df3796c49eba557ce2caa3",
+    "comparison_metrics": "aee238085a2153b052c4f2898e98f9d6d15892c795e2e87dee7befe3d4d46a1a"
+  }
+}

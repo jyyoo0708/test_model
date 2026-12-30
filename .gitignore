@@ -84,3 +84,11 @@ obj_dir/
 !/inference/results/**
 !/rtl/results/
 !/rtl/results/**
+
+# Integer network comparison submission: retain portable parameters and golden tensors.
+!/report/comparison_submission/**/*.npy
+!/report/comparison_submission/reference/model_float32.pt
+!/report/comparison_submission/reference/model_float32.ts
+
+!/report/comparison_submission/reference/best.pt
+!/report/comparison_submission/**/test_predictions.jsonl

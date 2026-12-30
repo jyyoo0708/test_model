@@ -124,3 +124,15 @@ python3 infer.py --input image/test2.jfif --output result_single --threshold 0.4
 - [기존 학습 후 추론 모음](report/inference_contact_sheet.jpg)
 - 학습 동작 검사: `./run_env.sh scripts/check_advanced.py`
 - `baseline/`: 기존 모델·코드 복사본.
+
+
+## 공통조건 비교 모델 (96×96 / 224×224)
+
+[변경된 네트워크·정수 연산 사양](report/NETWORK_SUMMARY.md)과 [제출 패키지](report/comparison_submission/README.md)를 참조한다. 두 해상도는 같은 학습 가중치를 공유하며 224는 내부 축소 없이 56×56 격자를 출력한다. 224의 300KB 제한은 해제되었다. 96·224 각각 전체 테스트 591뷰의 FP32/INT8 자체 평가를 수행했다. 고정 INT8 존재 정확도는 CrowdHuman/MOT17에서 96=72.77%/82.47%, 224=59.50%/75.32%다. 224는 미세조정 전 가중치 공유 기준선으로 검출 성능이 부족하므로, 96 성능을 224에 인용하면 안 된다.
+
+```bash
+env -u LD_LIBRARY_PATH .venv/bin/python scripts/infer_comparison.py --model report/comparison_submission/96x96 --verify-golden
+env -u LD_LIBRARY_PATH .venv/bin/python scripts/infer_comparison.py --model report/comparison_submission/224x224 --verify-golden
+```
+
+`infer.py`는 기존 96 FP32 경로를 유지한다. 새 INT8 모델은 위 전용 CLI 또는 패키지의 `reference/infer.py`를 사용한다.

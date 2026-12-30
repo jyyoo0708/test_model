@@ -1,0 +1,150 @@
+{
+  "package": "report/comparison_submission",
+  "file_integrity": {
+    "status": "PASS",
+    "files": 225
+  },
+  "resolutions": {
+    "96": {
+      "status": "PASS",
+      "operations": 18,
+      "examples": [
+        {
+          "example": "negative_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": true
+        },
+        {
+          "example": "negative_002",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": false
+        },
+        {
+          "example": "negative_camera_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": false
+        },
+        {
+          "example": "positive_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": true,
+          "predicted_person_present": true,
+          "max_score_q16": 27626,
+          "synthetic": false
+        }
+      ],
+      "macs": 20321280,
+      "logical_sram_bytes": 220332
+    },
+    "224": {
+      "status": "PASS",
+      "operations": 18,
+      "examples": [
+        {
+          "example": "negative_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": true
+        },
+        {
+          "example": "negative_002",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": false
+        },
+        {
+          "example": "negative_camera_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": false,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": false
+        },
+        {
+          "example": "positive_001",
+          "layers": 19,
+          "status": "PASS",
+          "label_person_present": true,
+          "predicted_person_present": false,
+          "max_score_q16": 0,
+          "synthetic": false
+        }
+      ],
+      "macs": 110638080,
+      "logical_sram_bytes": 773292
+    }
+  },
+  "payload_bytes": 16407846,
+  "image_lists": {
+    "train": 3881,
+    "val": 563,
+    "test": 591
+  },
+  "standalone_inference": "PASS",
+  "sections": {
+    "1": {
+      "status": "PASS",
+      "scope": "Both resolutions, documented alternate INT8 input mapping, shared weights; INT64 reference reproduces bounded INT32 accumulation"
+    },
+    "2.1": {
+      "status": "PASS",
+      "scope": "18 operations per resolution, HWC/CHW graph and Conv attributes"
+    },
+    "2.2": {
+      "status": "PASS",
+      "scope": "Packed .npy arrays with per-layer offsets/shapes and complete quantization metadata"
+    },
+    "2.3": {
+      "status": "PASS",
+      "scope": "Integer reference provided; formulas/rounding/layout/postprocessing documented in README"
+    },
+    "2.4": {
+      "status": "PASS",
+      "scope": "Q16 threshold 21299, integer decision, validation selection documented"
+    },
+    "2.5": {
+      "status": "PASS",
+      "scope": "Four examples per resolution; includes a reviewed real camera no-person crop"
+    },
+    "2.6": {
+      "status": "PASS",
+      "scope": "Inference/versions/FP32/image lists and full 591-view FP32+integer evaluation available for both resolutions"
+    },
+    "3": {
+      "status": "PASS",
+      "scope": "README, both resolution folders and reference provided"
+    },
+    "4": {
+      "status": "ORGANIZER",
+      "scope": "Hardware measurements/common test accuracy are organizer responsibilities"
+    }
+  },
+  "overall": "PASS_SUBMISSION_AND_REPRODUCTION",
+  "accuracy_target": "NOT_MET_FOR_ALL_DATASETS_AT_224",
+  "limitations": [
+    "224 full-dataset evaluation is supplied; low detection accuracy is a remaining model limitation.",
+    "224 positive_001 is a false negative; bit-exact reproduction does not imply correct classification.",
+    "negative_camera_001 is a reviewed real camera crop; negative_001 is synthetic and negative_002 only means no eligible annotated person.",
+    "Golden reproduction verifies software output, not hardware simulation or FPGA/ASIC implementation."
+  ]
+}

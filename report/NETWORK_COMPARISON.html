@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>p80 · Student KD 네트워크 비교</title><style>
+:root{color-scheme:light;--ink:#202a38;--muted:#566274;--line:#dce3ea;--accent:#185679;--soft:#edf4f8}
+*{box-sizing:border-box}body{margin:0;background:#f4f6f8;color:var(--ink);font:15px/1.75 "Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+main{max-width:1220px;min-width:0;margin:auto;padding:40px 28px 72px;overflow-wrap:anywhere}
+h1{font-size:30px;line-height:1.4;letter-spacing:-.03em;margin:22px 0 12px}
+h2{font-size:22px;border-top:1px solid var(--line);padding-top:24px;margin:44px 0 18px;scroll-margin-top:20px}
+p{margin:14px 0}a{color:var(--accent);text-underline-offset:3px}strong{font-weight:700}
+nav,.tools{display:flex;gap:10px 20px;flex-wrap:wrap;font-size:13px}nav{margin:20px 0}
+.tools{align-items:center;color:var(--muted)}button{font:inherit;color:var(--accent);background:white;border:1px solid var(--line);border-radius:7px;padding:7px 12px;cursor:pointer}
+.verdict{background:white;border:1px solid var(--line);border-left:5px solid var(--accent);padding:20px 24px;border-radius:8px;margin:24px 0}
+.table-wrap{width:100%;min-width:0;margin:18px 0 24px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:white;font-size:14px}
+th,td{padding:12px 14px;text-align:left;vertical-align:top;border:1px solid var(--line);overflow-wrap:anywhere}
+thead th{background:#e3eef5;color:#173f59;font-size:13px}tbody th{font-weight:650;background:#f5f8fa}
+tbody tr:nth-child(even) td{background:#fafcfd}
+.cols4 th:first-child{width:16%}.cols4 thead th:nth-child(2),.cols4 thead th:nth-child(3){width:25%}
+.cols3 th:first-child{width:29%}.cols3 thead th:nth-child(2){width:25%}
+li{margin:9px 0}ul{padding-left:22px}code{font-family:monospace;font-size:.92em;background:var(--soft);padding:2px 4px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media screen and (max-width:720px){
+ main{padding:22px 14px 44px}h1{font-size:25px}h2{font-size:20px}.verdict{padding:16px}
+ table,tbody,tr,th,td{display:block;width:100%!important}thead{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+ table{border:0;background:none}tbody tr{border:1px solid var(--line);border-radius:8px;margin:14px 0;overflow:hidden;background:white}
+ tbody th,tbody td{border:0;padding:12px 14px}tbody td{border-top:1px solid var(--line)}
+ tbody td::before{content:attr(data-label);display:block;color:var(--accent);font-size:12px;font-weight:700;margin-bottom:4px}
+ tbody th{background:#e3eef5}tbody tr:nth-child(even) td{background:white}
+}
+@media print{
+ @page{size:A4 landscape;margin:12mm}body{background:white;font-size:11px}main{max-width:none;padding:0}
+ .tools,nav{display:none}h1{font-size:22px}h2{font-size:17px;break-after:avoid}table{font-size:10px}
+ th,td{padding:6px 8px}thead{display:table-header-group}tr{break-inside:avoid}.verdict{padding:12px}
+ a{color:inherit}footer{font-size:10px}
+}
+</style></head><body><main><div class="tools"><button type="button" onclick="window.print()">인쇄 / PDF 저장</button><a href="NETWORK_COMPARISON.md">Markdown 원본</a></div><nav aria-label="목차"><a href="#s1">구조와 자원 비교</a><a href="#s2">정확도와 검출 품질 비교</a><a href="#s3">용도별 선택</a></nav><h1>참고 자료 p80과 현재 Student KD 네트워크 비교</h1>
+<p>작성일: 2026-11-10. 참고 자료는 보고서 작성에 사용한 <a href="../inference/final_report_claude.html">final_report_claude.html</a>의 <strong>p80 K1</strong>, 현재 모델은 <strong>AdvancedDetector(width=1), Student KD</strong>로 정의한다.</p>
+<p class="verdict"><strong>현재 요구사항인 96×96 grayscale 입력, 내부 SRAM 300 KB 이하, 사람 bbox 검출을 기준으로는 현재 Student KD가 더 적합하다.</strong> p80은 더 적은 MAC과 단순한 순차 구조가 장점이다. 정확도는 평가 데이터·정답 정책이 달라 어느 네트워크가 더 높다고 판정할 수 없다. 아래 p80 수치는 참고 자료의 보고값이며 이번에 p80을 재실행한 결과는 아니다.</p>
+<h2 id="s1">구조와 자원 비교</h2>
+<div class="table-wrap"><table class="cols4"><thead><tr>
+<th scope="col">비교 항목</th>
+<th scope="col">참고 자료: p80 K1</th>
+<th scope="col">현재: Student KD</th>
+<th scope="col">어느 쪽이 유리한가 / 판단 근거</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" data-label="비교 항목">주 기능</th>
+<td data-label="참고 자료: p80 K1">사람 존재 여부 + 대략적인 위치 heatmap</td>
+<td data-label="현재: Student KD">사람 존재 여부 + 여러 사람의 bbox·점수</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재 모델</strong>: 박스 좌표·크기까지 필요한 경우</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">입력</th>
+<td data-label="참고 자료: p80 K1">256×256 grayscale, UINT8</td>
+<td data-label="현재: Student KD">96×96 grayscale; 학습·Float32 추론 시 0~1</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재 모델</strong>: 현재의 96×96 입력 조건 충족. p80을 96×96에 사용하려면 구조·학습·평가를 다시 검토해야 함</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">입력 정보량</th>
+<td data-label="참고 자료: p80 K1">65,536 pixels; 먼저 avgpool2로 128×128 축소</td>
+<td data-label="현재: Student KD">9,216 pixels; 별도 입력 평균 pooling 없음</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80은 더 큰 입력 정보량</strong>. 다만 작은 사람 검출의 실제 우위는 같은 영상에서 확인 필요</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">Backbone</th>
+<td data-label="참고 자료: p80 K1">일반 Conv stem + depthwise / pointwise Conv</td>
+<td data-label="현재: Student KD">일반 3×3 Conv, 12→24→32→48 채널</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: MAC 절감에 유리. <strong>현재</strong>: 일반 Conv 중심의 연산기 구성에 적합</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">Decoder / 연결</th>
+<td data-label="참고 자료: p80 K1">순차 실행, skip·concat 없음</td>
+<td data-label="현재: Student KD">nearest upsample 2단계, skip concat 2개, fuse Conv</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: 주소·버퍼·명령 제어가 단순. <strong>현재</strong>: 여러 깊이의 feature를 결합해 고해상도 검출 격자 구성</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">최종 출력</th>
+<td data-label="참고 자료: p80 K1">1×8×8, UINT8 점수 64 B</td>
+<td data-label="현재: Student KD">6×24×24, INT8 raw logit 3,456 B</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: 출력 저장·전송량이 작음. <strong>현재</strong>: bbox 회귀와 quality 표현 가능. raw 출력 크기는 54배 차이</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">출력 격자</th>
+<td data-label="참고 자료: p80 K1">8×8, 입력 대비 stride 32</td>
+<td data-label="현재: Student KD">24×24, 입력 대비 stride 4</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 화면을 정규화하면 각 축의 격자가 3배 촘촘함. 회귀 offset도 사용. 실제 위치 정확도가 3배라는 의미는 아님</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">출력 head</th>
+<td data-label="참고 자료: p80 K1">사람 heatmap 1채널</td>
+<td data-label="현재: Student KD">heatmap 1 + offset 2 + size 2 + quality 1</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 위치·크기·박스 품질을 함께 예측</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">여러 사람 표현</th>
+<td data-label="참고 자료: p80 K1">서로 다른 격자의 점수로 대략적인 위치 표현; bbox 크기 없음</td>
+<td data-label="현재: Student KD">최대 50개 후보, 크기 필터·NMS 후 여러 bbox</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 여러 사람의 박스 검출에 적합. 동일 셀 충돌·가림 문제는 여전히 존재</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">Conv weight 수</th>
+<td data-label="참고 자료: p80 K1">168,384</td>
+<td data-label="현재: Student KD">89,820</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 78,564개, <strong>46.66% 감소</strong></td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">Conv MAC / frame</th>
+<td data-label="참고 자료: p80 K1">15,863,808</td>
+<td data-label="현재: Student KD">20,321,280</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: 더 적음. 현재 모델은 <strong>28.10% 증가</strong>. 평균 pooling·후처리 등은 별도 비용</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">SRAM 총량</th>
+<td data-label="참고 자료: p80 K1">361,857 B: activation + parameter image + scratch</td>
+<td data-label="현재: Student KD">220,332 B: 입력 frame + activation + weight·bias·requant·descriptor + LUT·후처리 배열</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 논리 payload 총량 기준 <strong>39.11% 감소</strong>. 구현·저장 형식이 달라 네트워크 구조만의 효과로 해석하지 않음</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">현재 300,000 B 상한</th>
+<td data-label="참고 자료: p80 K1"><strong>61,857 B 초과</strong></td>
+<td data-label="현재: Student KD"><strong>79,668 B 잔여</strong></td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재 모델만 충족</strong>. p80 자료의 원래 상한은 400,000 B였음</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">SRAM 근거</th>
+<td data-label="참고 자료: p80 K1">참고 자료의 정적 계산</td>
+<td data-label="현재: Student KD">기존 export 깊이와 RTL 메모리 선언을 검산하고, 12개 검증 기록과 일치 확인</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 이 프로젝트에서 근거를 직접 확인. 양쪽 모두 물리 SRAM macro 반올림·ECC·표준셀 register와 구분</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">Activation 정수 형식</th>
+<td data-label="참고 자료: p80 K1">hidden activation UINT8 / ReLU6, weight INT8, bias INT32</td>
+<td data-label="현재: Student KD">activation INT8, weight INT8, bias INT32; ReLU 출력은 0~127</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 명시된 activation INT8 규약과 일치. p80은 같은 8bit라도 부호·scale·포화 규약이 다름</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">후처리</th>
+<td data-label="참고 자료: p80 K1">LUT 점수 + threshold로 존재·격자 판정</td>
+<td data-label="현재: Student KD">heatmap peak + quality score + bbox decode + 크기 필터 + NMS + overlay</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: 존재 여부만 필요하면 더 단순. <strong>현재</strong>: 박스를 제공하는 대신 후처리 비용 증가</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">파라미터 교체 확장</th>
+<td data-label="참고 자료: p80 K1">K≤8 계약, 사람·얼굴·어깨 K3 모델 실증 보고</td>
+<td data-label="현재: Student KD">현재는 사람 1종 bbox 검출용으로 고정</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>p80</strong>: 기존 계약 안에서 다중 부위 확장 근거가 더 많음. 현재 모델도 확장 가능성은 있으나 재설계·재평가 필요</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">기존 RTL 검증</th>
+<td data-label="참고 자료: p80 K1">자료에 RTL 착수 전으로 기재. bit-exact SW·binary 검증 보고</td>
+<td data-label="현재: Student KD">기존 RTL 12장, raw 41,472 B·overlay 110,592 pixels 일치 기록</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>현재</strong>: 실제 RTL 결과가 있음. 이번 비교 작업에서 RTL을 새로 개발하지 않음</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">처리속도 근거</th>
+<td data-label="참고 자료: p80 K1">50 MHz / 5 fps 목표. 4 MAC 이상 엔진이면 가능하다는 추정</td>
+<td data-label="현재: Student KD">기존 RTL NPU+post 약 40.98M cycles @100 MHz, 약 409.84 ms, 상한 약 2.44 fps</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>직접 우열 판정 불가</strong>: p80은 목표·가정, 현재는 특정 scalar RTL의 시뮬레이션 값. 같은 연산기 비교가 아님</td>
+</tr>
+<tr>
+<th scope="row" data-label="비교 항목">전력·실리콘 면적</th>
+<td data-label="참고 자료: p80 K1">같은 조건의 비교 측정 없음</td>
+<td data-label="현재: Student KD">같은 조건의 비교 측정 없음</td>
+<td data-label="어느 쪽이 유리한가 / 판단 근거"><strong>판정 보류</strong>: MAC·SRAM만으로 실제 전력·면적 우위를 확정하지 않음</td>
+</tr>
+</tbody></table></div>
+<p>현재 모델의 <strong>156,798 B</strong>는 두 activation bank 재사용과 제안 requant 형식을 가정한 별도 네트워크 예산이다. 위 표는 기존 RTL의 실제 저장 구조와 후처리까지 포함한 <strong>220,332 B</strong>를 사용했다. p80의 총량과 현재 모델의 네트워크 예산만을 비교해 절감률을 부풀리지 않았다. KB는 1,000 B 기준이다.</p>
+<h2 id="s2">정확도와 검출 품질 비교</h2>
+<div class="table-wrap"><table class="cols4"><thead><tr>
+<th scope="col">평가 항목</th>
+<th scope="col">참고 자료: p80 K1</th>
+<th scope="col">현재: Student KD</th>
+<th scope="col">해석</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" data-label="평가 항목">대표 평가 데이터</th>
+<td data-label="참고 자료: p80 K1">COCO 기반 person_validation_1000, 명목상 사람 500 / 없음 500</td>
+<td data-label="현재: Student KD">CrowdHuman 독립 test 437장 + MOT17 영상 10의 154개 뷰</td>
+<td data-label="해석">데이터·장면·정답 정책이 달라 단순 순위 불가</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">사람 정답 정책</th>
+<td data-label="참고 자료: p80 K1">YOLO11x 정답지가 주 기준, COCO 원 라벨은 보조; 자료에 작은 사람·부분 노출 사례 포함</td>
+<td data-label="현재: Student KD">가시율·유지율 각각 80% 이상, 96×96 기준 최소 폭 8·높이 24px</td>
+<td data-label="해석">현재 정책은 이번 요구의 70% 이상 포함 조건보다 엄격. 서로 다른 양성 범위로 정확도 직접 비교 불가</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">INT8 사람 존재 정확도</th>
+<td data-label="참고 자료: p80 K1">val1000 <strong>83.20%</strong></td>
+<td data-label="현재: Student KD">CrowdHuman <strong>72.77%</strong>, MOT17 <strong>82.47%</strong></td>
+<td data-label="해석">p80의 숫자가 높다는 이유만으로 네트워크가 더 우수하다고 판단할 수 없음</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">Float32 사람 존재 정확도</th>
+<td data-label="참고 자료: p80 K1">참고 자료에서 별도 정확한 수치 확인하지 않음</td>
+<td data-label="현재: Student KD">CrowdHuman <strong>73.91%</strong>, MOT17 <strong>81.82%</strong></td>
+<td data-label="해석">p80 Float32 수치를 양자화 손실에서 역산하지 않음</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">양자화에 따른 존재 정확도 손실</th>
+<td data-label="참고 자료: p80 K1"><strong>0.02 pp</strong>, 참고 자료 보고값</td>
+<td data-label="현재: Student KD">CrowdHuman <strong>+1.14 pp</strong>, MOT17 <strong>−0.65 pp</strong></td>
+<td data-label="해석">손실=Float32−INT8. p80은 해당 실험의 양자화 안정성이 장점. 데이터가 달라 일반적인 우열은 미확정</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">INT8 박스 AP50</th>
+<td data-label="참고 자료: p80 K1">bbox를 출력하지 않아 해당 없음</td>
+<td data-label="현재: Student KD">CrowdHuman <strong>55.36%</strong>, MOT17 <strong>71.75%</strong></td>
+<td data-label="해석"><strong>현재 모델</strong>만 bbox IoU 평가 가능</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">INT8 박스 AP75</th>
+<td data-label="참고 자료: p80 K1">bbox를 출력하지 않아 해당 없음</td>
+<td data-label="현재: Student KD">CrowdHuman <strong>22.10%</strong>, MOT17 <strong>27.34%</strong></td>
+<td data-label="해석">정밀한 박스 위치에는 개선 여지 존재</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">실제 설치 카메라 성능</th>
+<td data-label="참고 자료: p80 K1">uxf 정확도 <strong>99.2%</strong>, 존재 F1 <strong>84.6%</strong> 보고. 양성 비율 약 2.5%</td>
+<td data-label="현재: Student KD">제공된 예제 12장은 정답 라벨이 없어 정확도 산정하지 않음</td>
+<td data-label="해석">현재 모델이 실제 설치 환경에서 p80보다 좋은지는 확인되지 않음. 99.2%도 클래스 불균형과 함께 해석 필요</td>
+</tr>
+<tr>
+<th scope="row" data-label="평가 항목">평가 독립성</th>
+<td data-label="참고 자료: p80 K1">val1000은 학습·calibration·선택에 미사용으로 보고하나, 이전 회차 분석이 가설에 반영됐다는 제한 명시</td>
+<td data-label="현재: Student KD">원본·유사 이미지 및 영상 단위 split, validation에서 모델·threshold 선택</td>
+<td data-label="해석">각자의 평가 절차를 확인한 결과이며 서로 같은 난이도라는 뜻은 아님</td>
+</tr>
+</tbody></table></div>
+<p>현재 INT8 수치는 고정 export를 사용한 <strong>소프트웨어 정수 기준 모델 + RTL과 같은 LUT/Q8/NMS 후처리</strong>의 추가 평가값이다. Validation 563장과 test 591장을 실행했고 calibration·threshold는 변경하지 않았다. 기존 RTL 예제 12장의 bbox 좌표·Q16 점수와 일치했지만, 데이터셋 591장 전체를 RTL 시뮬레이터에서 실행한 것은 아니다. MOT17 수치는 한 영상에서 생성한 파생 뷰의 결과다.</p>
+<h2 id="s3">용도별 선택</h2>
+<div class="table-wrap"><table class="cols3"><thead><tr>
+<th scope="col">목적 / 제약</th>
+<th scope="col">선택</th>
+<th scope="col">이유</th>
+</tr></thead><tbody>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>이번 요구: 96×96 grayscale + 내부 SRAM 300 KB 이하</strong></th>
+<td data-label="선택"><strong>현재 Student KD</strong></td>
+<td data-label="이유">입력 규격에 맞고, 기존 RTL 논리 SRAM 220,332 B로 예산 충족</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>여러 사람의 bbox 위치·크기를 출력</strong></th>
+<td data-label="선택"><strong>현재 Student KD</strong></td>
+<td data-label="이유">box regression·quality·NMS 및 RTL overlay 결과가 있음</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>존재 여부와 대략적인 격자 위치만 출력</strong>, 256 입력·약 362 KB 허용</th>
+<td data-label="선택"><strong>p80이 유리한 후보</strong></td>
+<td data-label="이유">순차 구조, 적은 MAC, 작은 출력. 동일 데이터에서 성능을 확인한 뒤 선택</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>instruction 기반 가속기와 주소·버퍼 제어 단순화</strong></th>
+<td data-label="선택"><strong>p80 구조가 유리</strong></td>
+<td data-label="이유">skip·concat·upsample 없이 순차 실행. depthwise/pointwise 지원 필요</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>네트워크 고정 상태에서 사람·얼굴·어깨 확장</strong></th>
+<td data-label="선택"><strong>p80의 기존 확장 경로가 유리</strong></td>
+<td data-label="이유">K3 실증과 K≤8 계약이 자료에 있음. bbox 검출 확장과는 기능이 다름</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>실제 카메라에서 가장 높은 인식률</strong></th>
+<td data-label="선택"><strong>공통 평가 후 결정</strong></td>
+<td data-label="이유">같은 촬영 그룹·사람 정답 정책·독립 test로 두 모델을 비교해야 함</td>
+</tr>
+<tr>
+<th scope="row" data-label="목적 / 제약"><strong>최저 지연·최저 전력</strong></th>
+<td data-label="선택"><strong>동일 HW 조건에서 결정</strong></td>
+<td data-label="이유">p80의 적은 MAC과 현재의 적은 SRAM이 각각 장점이며, 구현에 따라 결과가 달라짐</td>
+</tr>
+</tbody></table></div>
+<p>현 단계의 선택은 <strong>현재 모델 유지</strong>다. p80에서 가져올 만한 개선 방향은 depthwise/pointwise를 통한 MAC 절감과 순차 구조의 단순함이다. 다만 현재의 24×24 bbox 출력과 300 KB 조건을 유지한 상태에서 대체 구조를 학습·평가하기 전에는 성능 개선으로 간주하지 않는다.</p>
+<p>근거 자료:</p>
+<ul>
+<li><a href="../inference/final_report_claude.html">참고 p80 보고서</a>: 구조·weight·MAC·SRAM, val1000/uxf 성능, 확장 계약 및 검증 범위.</li>
+<li><a href="../models/advanced_model.py">현재 모델 구현</a>, <a href="network_structure/network_metadata.json">네트워크 메타데이터</a>: 구조·출력·MAC·weight.</li>
+<li><a href="measurements/quantization.json">추가 측정 JSON</a>: Float32/INT8 정확도·AP·오차·범위·SRAM 검산.</li>
+<li><a href="../rtl/results/DUALCLOCK_VALIDATION.md">기존 RTL 검증 요약</a>, <a href="../rtl/results/dualclock_image_summary.json">이미지별 수치</a>: SRAM·cycles·raw/overlay 검증.</li>
+<li><a href="TRAINING_RESULTS.md">학습·데이터 설명</a>: 정답 정책·split·학습 방법. 이 문서의 초기 SRAM 추정과 INT8 미평가 문구는 추가 측정 전 기록이므로 최신 수치는 위 추가 측정 JSON을 우선한다.</li>
+</ul><footer>참고 자료 보고값과 현재 프로젝트 측정값을 구분했습니다. 모바일에서는 표의 각 행을 카드로 표시하며, 인쇄 시 가로 표로 출력합니다.</footer></main></body></html>

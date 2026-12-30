@@ -1,0 +1,186 @@
+{
+  "image": "image/frame_20261021_085042_877.jpg",
+  "threshold": 0.32500000000000007,
+  "calibration": {
+    "selected_image": true,
+    "image_directory_files": [
+      "frame_20261021_085042_877.jpg",
+      "frame_20261021_085653_208.jpg",
+      "frame_20261021_091348_677.jpg",
+      "frame_20261021_113200_030.jpg",
+      "frame_20261021_123336_503.jpg",
+      "frame_20261021_124417_138.jpg",
+      "frame_20261021_125545_552.jpg",
+      "frame_20261023_113720_582.jpg",
+      "frame_20261023_134306_888.jpg",
+      "frame_20261026_100635_512.jpg",
+      "test1.jfif",
+      "test2.jfif"
+    ],
+    "train_archive": "data/processed/advanced_detection/train.npz",
+    "train_archive_sha256": "e980b5de42dd9b865a9904212d635807a787f5d1909d09fd1eee4af0e300f112",
+    "train_indices": [
+      0,
+      125,
+      250,
+      375,
+      500,
+      625,
+      750,
+      876,
+      1001,
+      1126,
+      1251,
+      1376,
+      1501,
+      1627,
+      1752,
+      1877,
+      2002,
+      2127,
+      2252,
+      2378,
+      2503,
+      2628,
+      2753,
+      2878,
+      3003,
+      3129,
+      3254,
+      3379,
+      3504,
+      3629,
+      3754,
+      3880
+    ],
+    "observed_images": 44,
+    "rule": "Maximum across image-wise abs(conv_output) percentile99.99; concat source scales tied to larger value"
+  },
+  "float_boxes_xyxy_score": [
+    [
+      29.045549392700195,
+      37.636436462402344,
+      48.605674743652344,
+      86.48535919189453,
+      0.4225142002105713
+    ]
+  ],
+  "int8_boxes_xyxy_score": [
+    [
+      29.249588012695312,
+      37.76043701171875,
+      48.58454132080078,
+      86.23956298828125,
+      0.3991481065750122
+    ]
+  ],
+  "logit_rmse": 0.18279578518729148,
+  "output_saturation_count": 0,
+  "accumulator_bounds": [
+    {
+      "name": "c1",
+      "fanin": 9,
+      "conservative_abs_accumulator": 167648,
+      "conservative_abs_requant_product": 16043656428,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "c2",
+      "fanin": 108,
+      "conservative_abs_accumulator": 1761737,
+      "conservative_abs_requant_product": 135568427278,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "c3",
+      "fanin": 216,
+      "conservative_abs_accumulator": 3522107,
+      "conservative_abs_requant_product": 342046199238,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "c4",
+      "fanin": 288,
+      "conservative_abs_accumulator": 4702084,
+      "conservative_abs_requant_product": 247931610528,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "context",
+      "fanin": 432,
+      "conservative_abs_accumulator": 7042886,
+      "conservative_abs_requant_product": 159125461826,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "fuse1",
+      "fanin": 720,
+      "conservative_abs_accumulator": 11728494,
+      "conservative_abs_requant_product": 283849935646,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "fuse2",
+      "fanin": 504,
+      "conservative_abs_accumulator": 8206182,
+      "conservative_abs_requant_product": 1218243058583,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "head",
+      "fanin": 216,
+      "conservative_abs_accumulator": 3540950,
+      "conservative_abs_requant_product": 154140639555,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "regression",
+      "fanin": 216,
+      "conservative_abs_accumulator": 3531160,
+      "conservative_abs_requant_product": 376597045525,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "heatmap",
+      "fanin": 24,
+      "conservative_abs_accumulator": 397505,
+      "conservative_abs_requant_product": 31985280828,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "offset",
+      "fanin": 24,
+      "conservative_abs_accumulator": 391152,
+      "conservative_abs_requant_product": 44183007570,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "size",
+      "fanin": 24,
+      "conservative_abs_accumulator": 411645,
+      "conservative_abs_requant_product": 46570237882,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    },
+    {
+      "name": "quality",
+      "fanin": 24,
+      "conservative_abs_accumulator": 391351,
+      "conservative_abs_requant_product": 20014643079,
+      "signed_int32_safe": true,
+      "signed_int64_safe": true
+    }
+  ],
+  "interpretation": "INT8 quality tested on selected image only; dataset AP50/accuracy after PTQ not evaluated."
+}

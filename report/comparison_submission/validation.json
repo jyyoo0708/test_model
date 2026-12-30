@@ -1,0 +1,53 @@
+{
+  "checks": [
+    {
+      "resolution": 96,
+      "example": "positive_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 96,
+      "example": "negative_camera_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 96,
+      "example": "negative_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 96,
+      "example": "negative_002",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 224,
+      "example": "positive_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 224,
+      "example": "negative_camera_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 224,
+      "example": "negative_001",
+      "layers": 19,
+      "status": "PASS"
+    },
+    {
+      "resolution": 224,
+      "example": "negative_002",
+      "layers": 19,
+      "status": "PASS"
+    }
+  ],
+  "scope": "Four examples per resolution, including reviewed camera background and synthetic negative; full test results supplied separately"
+}
